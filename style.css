@@ -1,0 +1,302 @@
+@charset "utf-8";
+
+/*全体設定*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Quicksand", sans-serif;
+    color: rgb(78, 78, 78);
+}
+
+html {
+    font-size: 100%;
+}
+
+li {
+    list-style-type: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+body {
+    background-color: #fcfcff;
+}
+
+.wrapper {
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    margin-bottom: 150px;
+}
+
+header .wrapper {
+    margin-bottom: 0;
+}
+
+.section-title {
+    display: inline-block;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 60px;
+    border-bottom: 1px solid #868686;
+}
+
+.content-title {
+    font-size: 1rem;
+    margin: 10px 0;
+}
+
+/*ヘッダー設定*/
+
+header {
+    position: fixed;
+    background-color: rgba(255, 255, 255, .5);
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+}
+
+
+header .wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+
+}
+
+header h1 a {
+    color: #fafafa;
+    background-color: rgb(162, 171, 212);
+    padding: 0 1rem;
+
+
+}
+
+header nav ul {
+    display: flex;
+    padding: 10px 0;
+}
+
+header li {
+    margin-left: 30px;
+}
+
+header li a {
+    color: #24292e;
+    font-weight: 700;
+}
+
+header li a :hover {
+    opacity: 0.7;
+}
+
+/*メインビジュアル*/
+main {
+    margin-top: 60px;
+}
+
+#mainvisual {
+    margin-bottom: 80px;
+    height: 600px;
+    position: relative;
+    overflow: hidden;
+}
+
+#mainvisual .image {
+    display: block;
+    width: 100%;
+
+    display: block;
+    position: absolute;
+    opacity: 0;
+    animation-name: change-img-anim-first;
+    animation-duration: 40s;
+    animation-iteration-count: infinite;
+    /*はみ出た部分をトリミング*/
+    object-fit: cover;
+
+}
+
+.image:nth-of-type(1) {
+    animation-delay: 0s;
+}
+
+.image:nth-of-type(2) {
+    animation-delay: 10s;
+}
+
+.image:nth-of-type(3) {
+    animation-delay: 20s;
+}
+
+.image:nth-of-type(4) {
+    animation-delay: 30s;
+}
+
+@keyframes change-img-anim-first {
+    0% {
+        opacity: 0;
+    }
+
+    8% {
+        opacity: 1;
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    33% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+
+@keyframes change-img-anim {
+    0% {
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    36% {
+        opacity: 1;
+    }
+
+    45% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ABOUT */
+#about .content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#about img {
+    width: 250px;
+    height: 250px;
+    /* 丸く切り抜く */
+    border-radius: 50%;
+    /* 画僧の右側に余白を置き、テキストとの距離を保つ */
+    margin-right: 100px;
+}
+
+#about .text {
+    text-align: left;
+}
+
+/* PHOTO */
+
+#photo ul {
+    display: flex;
+    justify-content: space-around;
+}
+
+#photo li {
+    width: 32%;
+}
+
+#photo {
+    margin-bottom: 100px;
+}
+
+/* WORKS */
+
+#works ul {
+    display: flex;
+    justify-content: space-around;
+}
+
+#works li {
+    width: 32%;
+}
+
+#works {
+    margin-bottom: 100px;
+}
+
+
+
+/*フッター*/
+footer {
+    padding: 50px 0;
+    text-align: center;
+}
+
+
+/* SP */
+
+@media screen and (max-width:599px) {
+    .wrapper {
+        margin-bottom: 100px;
+    }
+
+    header .wrapper,
+    .wrapper p {
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+    #mainvisual img {
+        height: calc(100vh -60px)
+    }
+
+    #about img {
+        margin-right: 0;
+        margin-bottom: 3rem;
+    }
+
+    #about .content {
+        flex-direction: column;
+    }
+
+    #about .text {
+        text-align: center;
+    }
+
+    #photo ul {
+        flex-direction: column;
+    }
+
+    #photo li {
+        width: 100%;
+        margin-bottom: 2rem;
+    }
+
+    .box {
+        display: flex;
+        width: 380px;
+        height: 240px;
+        overflow-x: scroll;
+    }
+
+    .box div {
+        width: 90%;
+        margin: 5px;
+        flex-shrink: 0;
+    }
+}
